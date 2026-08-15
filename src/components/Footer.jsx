@@ -2,13 +2,15 @@
 
 import { ArrowUpRight, GitBranch, Heart, LucideBanknoteArrowDown, Mail } from "lucide-react";
 import Link from "next/link";
+import { FaGithub } from "react-icons/fa";
+import { FaLinkedin } from "react-icons/fa6";
  
 
 const footerLinks = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
-  { name: "Education", href: "#education" },
+  // { name: "Education", href: "#education" },
   { name: "Projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
 ];
@@ -55,13 +57,13 @@ export default function Footer() {
               <SocialLink
                 href="https://github.com/nahidhasan330874"
                 label="GitHub"
-                icon={<GitBranch size={17} />}
+                icon={<FaGithub size={17} />}
               />
 
               <SocialLink
                 href="https://www.linkedin.com/in/nahid-hasan-a84589394"
                 label="LinkedIn"
-                icon={<LucideBanknoteArrowDown size={17} />}
+                icon={<FaLinkedin size={17} />}
               />
 
               <SocialLink

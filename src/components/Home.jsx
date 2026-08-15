@@ -2,17 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
- ;
- 
-import { ArrowRight, Code2, Download, FaceAngryIcon, GitBranchPlusIcon, LucidePaintBucket, Sparkles,ArrowDown } from "lucide-react";
- 
+
+import { ArrowRight, Code2, Download, Sparkles, ArrowDown } from "lucide-react";
+import { FiFacebook, FiGithub, FiLinkedin } from "react-icons/fi";
 
 const roles = [
   "Frontend Developer",
   "React Developer",
   "Next.js Developer",
   "Full Stack Developer",
-  
 ];
 
 const particles = Array.from({ length: 35 }, (_, i) => ({
@@ -25,7 +23,6 @@ const particles = Array.from({ length: 35 }, (_, i) => ({
 }));
 
 export default function Home() {
-  
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -75,9 +72,6 @@ export default function Home() {
 
   return (
     <>
-     
-     
-
       <main className="relative min-h-screen overflow-hidden bg-[#080B12] text-white">
         {/* =====================================================
             ANIMATED BACKGROUND
@@ -173,7 +167,7 @@ export default function Home() {
                 <span className="ml-2 text-gray-400">/&gt;</span>
               </div>
 
-              {/* Description */}
+              Description
               <p className="hero-item mt-6 max-w-2xl text-base leading-7 text-gray-400 sm:text-lg sm:leading-8">
                 I build modern, responsive and user-focused web experiences
                 using React, Next.js and modern web technologies. I enjoy
@@ -221,19 +215,19 @@ export default function Home() {
                 <SocialLink
                   href="https://github.com/"
                   label="GitHub"
-                  icon={<GitBranchPlusIcon size={18} />}
+                  icon={<FiGithub size={18} />}
                 />
 
                 <SocialLink
                   href="https://linkedin.com/"
                   label="LinkedIn"
-                  icon={<LucidePaintBucket size={18} />}
+                  icon={<FiLinkedin size={18} />}
                 />
 
                 <SocialLink
                   href="https://facebook.com/"
                   label="Facebook"
-                  icon={<FaceAngryIcon size={18} />}
+                  icon={<FiFacebook size={18} />}
                 />
               </div>
             </div>
@@ -248,7 +242,7 @@ export default function Home() {
               {/* Decorative dots */}
               <div className="absolute -right-2 top-12 h-3 w-3 rounded-full bg-[#00FF9D] shadow-[0_0_20px_#00FF9D] sm:right-5" />
 
-              <div className="absolute -bottom-3 left-6 h-2.5 w-2.5 rounded-full bg-purple-500 shadow-[0_0_20px_#8B5CF6] sm:left-12" />
+              <div  />
 
               {/* Profile Card */}
               <div className="profile-card relative aspect-square w-[280px] sm:w-[360px] lg:w-[390px]">
@@ -259,11 +253,11 @@ export default function Home() {
                 <div className="absolute inset-0 rounded-[40px] border border-[#00FF9D]/20 bg-white/[0.03] p-3 shadow-[0_0_80px_rgba(0,255,157,0.08)] backdrop-blur-xl">
                   <div className="relative h-full w-full overflow-hidden rounded-[30px] border border-white/10 bg-[#0D121C]">
                     {/* Image */}
-                    {/* <img
-                      src="/profile.jpg"
+                    <img
+                      src="/portfulio-image.png"
                       alt="Nahid Hasan"
                       className="h-full w-full object-cover object-center grayscale-[15%] transition-all duration-700 hover:scale-105 hover:grayscale-0"
-                    /> */}
+                    />
 
                     {/* Image overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#080B12]/80 via-transparent to-transparent" />
@@ -330,17 +324,11 @@ export default function Home() {
           </span>
 
           <div className="flex h-9 w-6 justify-center rounded-full border border-white/15 p-1.5">
-            <ArrowDown
-              size={13}
-              className="animate-bounce text-[#00FF9D]"
-            />
+            <ArrowDown size={13} className="animate-bounce text-[#00FF9D]" />
           </div>
         </div>
-
-
       </main>
     </>
-    
   );
 }
 
@@ -357,5 +345,3 @@ function SocialLink({ href, label, icon }) {
     </a>
   );
 }
-
- 

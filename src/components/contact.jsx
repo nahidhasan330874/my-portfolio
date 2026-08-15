@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Check, Copy, GitBranch, LucideBanknoteArrowDown, Mail, MessageCircle, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { FaGithub, FaLinkedin, FaLinkedinIn, FaMailBulk } from "react-icons/fa";
  
 
 export default function Contact() {
@@ -173,13 +174,13 @@ export default function Contact() {
                     <SocialButton
                       href="https://github.com/nahidhasan330874"
                       label="GitHub"
-                      icon={<GitBranch size={19} />}
+                      icon={<FaGithub size={19} />}
                     />
 
                     <SocialButton
                       href="https://www.linkedin.com/in/nahid-hasan-a84589394"
                       label="LinkedIn"
-                      icon={<LucideBanknoteArrowDown size={19} />}
+                      icon={<FaLinkedinIn size={19} />}
                     />
 
                     <SocialButton
@@ -250,14 +251,14 @@ export default function Contact() {
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <SocialCard
                   href="https://github.com/nahidhasan330874"
-                  icon={<GitBranch size={20} />}
+                  icon={<FaGithub size={20} />}
                   title="GitHub"
                   subtitle="View my repositories"
                 />
 
                 <SocialCard
                   href="https://www.linkedin.com/in/nahid-hasan-a84589394"
-                  icon={<LucideBanknoteArrowDown size={20} />}
+                  icon={<FaLinkedin size={20} />}
                   title="LinkedIn"
                   subtitle="Connect with me"
                 />
