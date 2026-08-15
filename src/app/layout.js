@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Nahid Hasan | Developer",
+  title: "Nahid Hasan | Web Developer",
   description: "Nahid Hasan is a Frontend Developer who builds modern, responsive and user-focused web experiences using React, Next.js and modern web technologies.",
 
 };
