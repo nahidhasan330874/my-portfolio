@@ -1,22 +1,14 @@
+ 
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink, GitBranch } from "lucide-react";
- 
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 
 const projects = [
-  {
-    id: "sportnest",
-    title: "SportNest",
-    category: "Sports Facility Booking",
-    description:
-      "A modern sports facility booking platform where users can explore facilities, make bookings and manage their reservations.",
-    image: "/projects/sportnest.png",
-    technologies: ["Next.js", "Express.js", "MongoDB", "HeroUI"],
-    liveUrl: "#",
-    githubUrl: "#",
-  },
+ 
 
   {
     id: "keenkeeper",
@@ -24,10 +16,10 @@ const projects = [
     category: "Friend Management",
     description:
       "A personal friendkeeping application designed to help users remember important people, track communication and manage relationships.",
-    image: "/projects/keenkeeper.png",
+    image: "/keenkeeper.png",
     technologies: ["Next.js", "React", "Tailwind CSS", "JSON"],
-    liveUrl: "#",
-    githubUrl: "#",
+    liveUrl: "https://keen-keeper-app-murex.vercel.app/",
+    githubUrl: "https://github.com/nahidhasan330874/keen-keeper-app",
   },
 
   {
@@ -36,11 +28,25 @@ const projects = [
     category: "Online Library",
     description:
       "An online book borrowing platform that helps users discover books, search by title, filter categories and explore book details.",
-    image: "/projects/book-borrowing.png",
+    image: "/book-borrowing.png",
     technologies: ["Next.js", "React", "Tailwind CSS"],
-    liveUrl: "#",
-    githubUrl: "#",
+    liveUrl: "https://book-borrowing-platform-k266.vercel.app/",
+    githubUrl:
+      "https://github.com/nahidhasan330874/book-borrowing-platform",
   },
+  
+  {
+  id: "sportnest",
+  title: "SportNest",
+  category: "Sports Facility Booking",
+  description:
+    "A modern sports facility booking platform where users can explore facilities, make bookings and manage their reservations.",
+  image: "/sportnest.png",
+  technologies: ["Next.js", "Express.js", "MongoDB", "HeroUI"],
+  liveUrl: null,
+  githubUrl: null,
+},
+
 ];
 
 export default function Projects() {
@@ -150,16 +156,16 @@ function ProjectCard({ project, index, visible }) {
       ====================================================== */}
 
       <div className="relative aspect-[16/10] overflow-hidden">
-        {/* <img
+        <img
           src={project.image}
-          alt={project.title}
+          alt={`${project.title} project preview`}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-        /> */}
+        />
 
-        {/* Dark overlay */}
+        {/* Dark Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#080B12] via-[#080B12]/10 to-transparent opacity-80" />
 
-        {/* Hover overlay */}
+        {/* Hover Overlay */}
         <div className="absolute inset-0 bg-[#00FF9D]/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
         {/* Category */}
@@ -171,7 +177,7 @@ function ProjectCard({ project, index, visible }) {
           </span>
         </div>
 
-        {/* Number */}
+        {/* Project Number */}
         <span className="absolute bottom-4 right-5 text-5xl font-black text-white/10 transition-colors duration-500 group-hover:text-[#00FF9D]/20">
           0{index + 1}
         </span>
@@ -182,10 +188,12 @@ function ProjectCard({ project, index, visible }) {
       ====================================================== */}
 
       <div className="p-6">
+        {/* Title */}
         <h3 className="text-2xl font-bold text-white transition-colors duration-300 group-hover:text-[#00FF9D]">
           {project.title}
         </h3>
 
+        {/* Description */}
         <p className="mt-3 line-clamp-3 text-sm leading-6 text-gray-500">
           {project.description}
         </p>
@@ -202,8 +210,12 @@ function ProjectCard({ project, index, visible }) {
           ))}
         </div>
 
-        {/* Buttons */}
+        {/* =====================================================
+            BUTTONS
+        ====================================================== */}
+
         <div className="mt-7 flex items-center gap-3">
+          {/* View Details */}
           <Link
             href={`/projects/${project.id}`}
             className="group/button flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#00FF9D] px-4 py-3 text-sm font-bold text-black transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,255,157,0.2)]"
@@ -216,18 +228,24 @@ function ProjectCard({ project, index, visible }) {
             />
           </Link>
 
-          {/* Live */}
+          {/* =================================================
+              LIVE WEBSITE
+          ================================================= */}
+
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-gray-400 transition-all duration-300 hover:border-[#00FF9D]/30 hover:bg-[#00FF9D]/5 hover:text-[#00FF9D]"
-            aria-label={`View ${project.title} live`}
+            aria-label={`View ${project.title} live website`}
           >
             <ExternalLink size={17} />
           </a>
 
-          {/* GitHub */}
+          {/* =================================================
+              GITHUB
+          ================================================= */}
+
           <a
             href={project.githubUrl}
             target="_blank"
@@ -235,7 +253,7 @@ function ProjectCard({ project, index, visible }) {
             className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-gray-400 transition-all duration-300 hover:border-[#00FF9D]/30 hover:bg-[#00FF9D]/5 hover:text-[#00FF9D]"
             aria-label={`View ${project.title} GitHub repository`}
           >
-            <GitBranch size={17} />
+            <FaGithub size={17} />
           </a>
         </div>
       </div>
